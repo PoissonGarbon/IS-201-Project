@@ -1,4 +1,5 @@
 body {
+    --header-height: 4rem;
     --jade-ink: #304C64;
     --jade-sky: #A4CCD4;
     --jade-teal: #26788E;
@@ -8,6 +9,19 @@ body {
     font-family: Verdana, Geneva, Tahoma, sans-serif;
     margin: 0;
 
+}
+
+body > .header {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--header-height);
+    padding: 0 1%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
 }
 
 a {
@@ -57,8 +71,10 @@ img {
 
 .mainbody {
     box-sizing: border-box;
-    width: 100vw;
-    height: 100vh;
+    width: 100%;
+    height: calc(100vh - var(--header-height));
+    height: calc(100dvh - var(--header-height));
+    margin-top: var(--header-height);
     overflow-y: auto;
     overflow-x: hidden;
 
@@ -68,37 +84,65 @@ img {
 }
 
 .section {
-    /* Ensures every slide takes up the exact full viewport */
-  width: 100vw;
-  height: 100vh;
-  
-  /* Snaps the top edge of the section to the top of the viewport */
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
   scroll-snap-align: start;
-  scroll-snap-stop: always; /* Prevents skipping multiple slides on a fast scroll */
+  scroll-snap-stop: always;
 
-  /* Basic slide styling & centering */
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   font-family: system-ui, sans-serif;
-  padding: calc(10vh + 2rem) 4rem 3rem 4rem;
-  
-  gap: 2rem
+  padding: 2rem clamp(1rem, 4vw, 4rem);
+  gap: 1rem;
 }
 
 .section img {
-  max-width: 100%;     /* Prevents horizontal overflow */
-  height: auto;        /* Preserves aspect ratio */
-  flex-shrink: 0;      /* Prevents squishing (optional) */
+  max-width: 100%;
+  max-height: 100%;
+  height: auto;
+  object-fit: contain;
 }
 
 .section-content {
     display: flex;
     flex-direction: row;
-    gap: 2rem;
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    gap: 1rem;
     justify-content: center;
     align-items: center;
+}
+
+.section-content > div {
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+}
+
+.section-content iframe {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+.section-content .tableauViz,
+.section-content .tableauPlaceholder iframe {
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
 }
 
 .spiritual {
