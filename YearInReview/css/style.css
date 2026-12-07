@@ -78,11 +78,27 @@ img {
 
   /* Basic slide styling & centering */
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
   font-family: system-ui, sans-serif;
-  padding: 2rem;
+  padding: calc(10vh + 2rem) 4rem 3rem 4rem;
+  
+  gap: 2rem
+}
+
+.section img {
+  max-width: 100%;     /* Prevents horizontal overflow */
+  height: auto;        /* Preserves aspect ratio */
+  flex-shrink: 0;      /* Prevents squishing (optional) */
+}
+
+.section-content {
+    display: flex;
+    flex-direction: row;
+    gap: 2rem;
+    justify-content: center;
+    align-items: center;
 }
 
 .spiritual {
