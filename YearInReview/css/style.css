@@ -1,0 +1,94 @@
+body {
+    --jade-ink: #304C64;
+    --jade-sky: #A4CCD4;
+    --jade-teal: #26788E;
+    --jade-coral: #E2480C;
+    --jade-earth: #631B08;
+    --paper: #f5f7f5;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    margin: 0;
+
+}
+
+a {
+    color: #e6e6e6;
+}
+
+a:hover {
+    color: white;
+}
+
+img {
+    max-width: 100%;
+}
+
+.trailhead {
+    width: 25%;
+}
+
+.hero {
+    min-height: clamp(430px, 66vh, 760px);
+    position: relative;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background-image: url(../images/herobg.jpg);
+    background-position: center 54%;
+    background-size: cover;
+    color: white;
+    text-align: center;
+}
+
+.lSide {
+    width: 33%;
+    position: relative;
+    left: auto;
+}
+
+.center {
+    width: 33%;
+    position: relative;
+}
+
+.rSide {
+    width: 33%;
+    justify-content: right;
+}
+
+.mainbody {
+    box-sizing: border-box;
+    width: 100vw;
+    height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    /* Forces vertical snapping to the nearest slide */
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+}
+
+.section {
+    /* Ensures every slide takes up the exact full viewport */
+  width: 100vw;
+  height: 100vh;
+  
+  /* Snaps the top edge of the section to the top of the viewport */
+  scroll-snap-align: start;
+  scroll-snap-stop: always; /* Prevents skipping multiple slides on a fast scroll */
+
+  /* Basic slide styling & centering */
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  font-family: system-ui, sans-serif;
+  padding: 2rem;
+}
+
+.spiritual {
+    background-color: var(--paper);
+}
+
+.physical {
+    background-color: var(--jade-sky);
+}
