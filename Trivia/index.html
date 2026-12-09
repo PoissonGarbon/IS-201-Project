@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Play a short trivia quiz and discover the subject where your knowledge shines.">
+    <title>Trivia Specialty | Alan Currit</title>
+    <link rel="stylesheet" href="../css/universalheader.css">
+    <link rel="stylesheet" href="css/trivia.css">
+    <script src="js/trivia.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="../Landing Page/index.html">Alan Currit</a>
+        <nav aria-label="Main navigation">
+            <a href="../Resume/index.html">Resume</a>
+            <a href="../Landing Page/index.html">Home</a>
+            <a href="../YearInReview/index.html">Passion Page</a>
+            <a href="index.html" aria-current="page">Trivia</a>
+        </nav>
+    </header>
+
+    <main class="quiz-shell">
+        <section class="intro" aria-labelledby="page-title">
+            <p class="eyebrow">A little friendly challenge</p>
+            <h1 id="page-title">Find your trivia specialty</h1>
+            <p>Take on questions from seven subjects and see where your knowledge shines. There are three questions per category, so give each one your best guess.</p>
+            <div class="category-list" aria-label="Quiz categories">
+                <span>Pop culture</span><span>History</span><span>Geography</span><span>Science</span><span>Bible</span><span>World religions</span><span>Music</span>
+            </div>
+        </section>
+
+        <section class="quiz-card" aria-label="Trivia quiz">
+            <div id="quiz-panel">
+                <div class="quiz-topline">
+                    <span id="question-count">Question 1 of 21</span>
+                    <span id="category-label" class="category-label">Category</span>
+                </div>
+                <div class="progress-track" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="21" aria-valuenow="0" id="progress-track">
+                    <span id="progress-fill"></span>
+                </div>
+                <h2 id="question-text" tabindex="-1"></h2>
+                <div id="answer-options" class="answer-options"></div>
+                <p id="answer-feedback" class="answer-feedback" aria-live="polite"></p>
+                <button id="next-button" class="primary-button" type="button" hidden>Next question <span aria-hidden="true">→</span></button>
+            </div>
+
+            <div id="results-panel" class="results-panel" hidden aria-live="polite">
+                <p class="eyebrow">Your results</p>
+                <h2 id="result-title">Your trivia specialty is...</h2>
+                <p id="result-copy"></p>
+                <div id="score-list" class="score-list" aria-label="Scores by category"></div>
+                <button id="restart-button" class="primary-button" type="button">Play again <span aria-hidden="true">↻</span></button>
+            </div>
+            <p class="privacy-note">Your answers stay on this page. Nothing is saved or sent anywhere.</p>
+        </section>
+    </main>
+
+    <footer>© Alan Currit · IS 201</footer>
+</body>
+</html>
